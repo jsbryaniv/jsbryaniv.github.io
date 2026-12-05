@@ -1,0 +1,1 @@
+import{i as e,r as t}from"./frame-B2yf7xmZ.js";async function n(n,r){let i=await t.load(new Uint8Array(n)),a=await i.embedFont(e.Helvetica),o=i.getPages();return o.forEach((e,t)=>{r(e,t,o.length,a)}),new Uint8Array(await i.save())}export{n as t};
