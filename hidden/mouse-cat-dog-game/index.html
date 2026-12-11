@@ -11,7 +11,7 @@
       href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23f39c3d%22/%3E%3C/svg%3E"
     />
     <style>html,body{color:#eee;background:#111;height:100%;margin:0;font-family:system-ui,sans-serif}#app{box-sizing:border-box;flex-direction:column;align-items:center;gap:12px;min-height:100%;padding:12px;display:flex}.controls{flex-wrap:wrap;justify-content:center;gap:24px;font-size:14px;display:flex}.boards{justify-content:center;gap:16px;display:flex}figure{flex-direction:column;align-items:center;gap:6px;margin:0;display:flex}figcaption{color:#bbb;font-size:14px}.p1{color:#f39c3d}.p2{color:#4aa3f0}canvas{aspect-ratio:1;background:#1d1d1d;width:min(46vw,100vh - 190px);display:block}.hud{font-variant-numeric:tabular-nums;gap:48px;font-size:28px;font-weight:600;display:flex}.hud .p1{color:#f39c3d}.hud .p2{color:#4aa3f0}.hud .clock{color:#ddd;text-align:center;min-width:7em}.banner{color:#fff;visibility:hidden;min-height:1.4em;font-size:22px}.banner.visible{visibility:visible}.help-line{color:#ddd;letter-spacing:.02em;font-size:15px}body.panel-open #app{padding-right:356px}body.panel-open canvas{width:min(50vw - 200px,100vh - 210px)}.debug{box-sizing:border-box;background:#181818;border-left:1px solid #333;width:340px;padding:8px 12px 24px;font-size:13px;display:none;position:fixed;top:0;bottom:0;right:0;overflow-y:auto}body.panel-open .debug{display:block}.debug h2{margin:4px 0 8px;font-size:18px}.debug fieldset{border:1px solid #333;border-radius:6px;margin:0 0 10px;padding:6px 8px 8px}.debug legend{color:#aaa;padding:0 4px}.debug .row{grid-template-columns:120px 1fr 44px;align-items:center;gap:6px;margin:4px 0;display:grid}.debug .row select{grid-column:2/4}.debug output{text-align:right;font-variant-numeric:tabular-nums;color:#ccc}.debug .check{margin:4px 0;display:block}.debug .note{color:#999;margin:2px 0 6px}.debug .stats{font-variant-numeric:tabular-nums;white-space:pre-wrap;color:#ccc;line-height:1.5}.debug .buttons{flex-wrap:wrap;align-items:center;gap:6px;display:flex}.debug .status{color:#8c8}.debug-toggle{z-index:2;position:fixed;top:8px;right:8px}body.panel-open .debug-toggle{right:352px}.legend{color:#999;text-align:center;font-size:13px}</style>
-    <script type="module" crossorigin src="/hidden/mouse-cat-dog-game/assets/index-D8sJIZL-.js"></script>
+    <script type="module" crossorigin src="/hidden/mouse-cat-dog-game/assets/index-spOJbH0Q.js"></script>
   </head>
   <body>
     <div id="app">
@@ -25,12 +25,17 @@
           <figcaption><span class="p2">Player 2</span>: arrow keys</figcaption>
         </figure>
       </div>
-      <div class="help-line">P1: WASD (left) · P2: arrows (right) · R restart</div>
+      <div class="help-line">
+        P1: WASD + Space boost (left) · P2: arrows + Enter boost (right) · R restart
+      </div>
       <div class="legend">
         Your cat is your colour. White = your mouse (catch it). Red = your dog (run). Both are the
         other player.<br />
-        Grey = wall. Dashed dark = mouse hole (your mouse can hide there, you can't). Red tint = dog
-        barrier (you can cross, your dog can't). Faint grey = wall shadow (respect mode).
+        Grey = your walls (your cat can't go there). White hatching = your mouse's walls: it can
+        never go there, so chase it into them. Red hatching = your dog's walls: it can never follow
+        you there.<br />
+        Dashed dark circle = mouse hole: your mouse can slip in, your cat can't. With walls set to
+        float, the mouse and dog may pass over grey walls, but never into their own hatching.
       </div>
     </div>
   </body>
