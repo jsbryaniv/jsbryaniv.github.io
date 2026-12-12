@@ -1,0 +1,1 @@
+import{i as e,r as t}from"./frame-B1UsLJHl.js";async function n(n,r){let i=await t.load(n),a=await i.embedFont(e.Helvetica),o=i.getPages();return o.forEach((e,t)=>{r(e,{index:t,count:o.length,font:a})}),i.save()}export{n as t};
