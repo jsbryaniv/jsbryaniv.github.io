@@ -13,8 +13,8 @@ the top. The canvases are drawn, and the lists filled in, by src/app/main.ts.
         <meta name="description" content="Colors of Music: see every note as its own color, live in your browser." />
         <meta name="theme-color" content="#101014" />
         <title>Colors of Music</title>
-      <script type="module" crossorigin src="./assets/index-C17Cj7lY.js"></script>
-      <link rel="stylesheet" crossorigin href="./assets/index-Dhevwe7Q.css">
+      <script type="module" crossorigin src="./assets/index-CdPjBtkq.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-6XSnX828.css">
     </head>
     <body>
         <!-- The pictures: spiral of notes, spectrum and playable keyboard -->
@@ -53,6 +53,18 @@ the top. The canvases are drawn, and the lists filled in, by src/app/main.ts.
             </a>
 
             <div class="toolbar">
+                <!-- Sound switch, crossed out while no sound can be heard -->
+                <button id="sound" class="toolbar-button" type="button" aria-label="Turn sound on" aria-pressed="false">
+                    <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3.5 9.5H7l5-4.5v14l-5-4.5H3.5z" />
+                        <path class="icon-line" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+                    </svg>
+                    <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3.5 9.5H7l5-4.5v14l-5-4.5H3.5z" />
+                        <path class="icon-line" d="M16 9.5l5 5M21 9.5l-5 5" />
+                    </svg>
+                </button>
+
                 <!-- Microphone switch -->
                 <button
                     id="mic"
