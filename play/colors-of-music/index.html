@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Documentation -->
+<!--
+Colors of Music
+
+One screen that turns sound into color: a spiral of notes, a spectrum and a keyboard, with a row of controls along
+the top. The canvases are drawn, and the lists filled in, by src/app/main.ts.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="description" content="Colors of Music: see every note as its own color, live in your browser." />
+        <meta name="theme-color" content="#101014" />
+        <title>Colors of Music</title>
+      <script type="module" crossorigin src="./assets/index-Zwz6Qcqr.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-Bak-uUj1.css">
+    </head>
+    <body>
+        <!-- The pictures: spiral of notes, spectrum and playable keyboard -->
+        <main class="stage">
+            <canvas id="spiral" class="stage-canvas stage-spiral"></canvas>
+            <canvas id="spectrum" class="stage-canvas stage-spectrum"></canvas>
+            <canvas id="piano" class="stage-canvas stage-piano"></canvas>
+        </main>
+
+        <!-- Top row: the name on the left, the controls on the right -->
+        <header class="topbar">
+            <!-- The name, a link back to the project, with a note in color -->
+            <a
+                class="wordmark"
+                href="https://shep4.com/projects/colors_of_music/"
+                aria-label="Colors of Music, back to the project page"
+            >
+                <span class="wordmark-name">colors of music</span>
+                <svg class="wordmark-note" viewBox="0 0 24 24" aria-hidden="true">
+                    <defs>
+                        <linearGradient
+                            id="wordmark-gradient"
+                            gradientUnits="userSpaceOnUse"
+                            x1="3"
+                            y1="0"
+                            x2="21.5"
+                            y2="0"
+                        ></linearGradient>
+                    </defs>
+                    <g fill="url(#wordmark-gradient)">
+                        <ellipse cx="6.6" cy="18.2" rx="3.4" ry="2.6" transform="rotate(-20 6.6 18.2)" />
+                        <ellipse cx="17.6" cy="16.2" rx="3.4" ry="2.6" transform="rotate(-20 17.6 16.2)" />
+                        <path d="M8.4 5.6 21.4 3.2V16.4H19.8V8.3L10 10.1V18.4H8.4Z" />
+                    </g>
+                </svg>
+            </a>
+
+            <div class="toolbar">
+                <!-- Microphone switch -->
+                <button
+                    id="mic"
+                    class="toolbar-button toolbar-button-mic"
+                    type="button"
+                    aria-label="Microphone"
+                    aria-pressed="false"
+                >
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="9" y="3" width="6" height="11" rx="3" />
+                        <path class="icon-line" d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5" />
+                    </svg>
+                </button>
+
+                <!-- Play, which turns into pause while something plays -->
+                <button id="play" class="toolbar-button" type="button" aria-label="Play">
+                    <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 4.5v15l13-7.5z" />
+                    </svg>
+                    <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z" />
+                    </svg>
+                </button>
+
+                <!-- Song chooser: the current song, and the list it opens -->
+                <div id="song" class="song">
+                    <button
+                        id="song-toggle"
+                        class="song-toggle"
+                        type="button"
+                        aria-labelledby="song-title"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                        aria-controls="song-list"
+                    >
+                        <span id="song-title" class="song-title"></span>
+                        <svg class="song-caret" viewBox="0 0 12 8" aria-hidden="true">
+                            <path d="M1 1.5l5 5 5-5" />
+                        </svg>
+                    </button>
+                    <div id="song-list" class="song-list" role="menu" hidden></div>
+                </div>
+
+                <!-- Display options: one button that opens a few switches -->
+                <div id="menu" class="menu">
+                    <button
+                        id="menu-toggle"
+                        class="toolbar-button"
+                        type="button"
+                        aria-label="Display options"
+                        aria-expanded="false"
+                        aria-controls="menu-panel"
+                    >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="icon-line" d="M4.5 7h15M4.5 12h15M4.5 17h15" />
+                        </svg>
+                    </button>
+                    <div id="menu-panel" class="menu-panel" hidden>
+                        <!-- What to show -->
+                        <label class="menu-switch">
+                            <span>Note names</span>
+                            <input id="show-names" class="menu-switch-input" type="checkbox" />
+                            <span class="menu-switch-track"></span>
+                        </label>
+                        <label class="menu-switch">
+                            <span>Grid</span>
+                            <input id="show-grid" class="menu-switch-input" type="checkbox" />
+                            <span class="menu-switch-track"></span>
+                        </label>
+                        <label class="menu-switch">
+                            <span>Spectrum</span>
+                            <input id="show-spectrum" class="menu-switch-input" type="checkbox" />
+                            <span class="menu-switch-track"></span>
+                        </label>
+                        <label class="menu-switch">
+                            <span>Keyboard</span>
+                            <input id="show-piano" class="menu-switch-input" type="checkbox" />
+                            <span class="menu-switch-track"></span>
+                        </label>
+
+                        <!-- How it sounds and how the notes are arranged -->
+                        <label class="menu-choice">
+                            <span>Instrument</span>
+                            <select id="instrument" class="menu-choice-select"></select>
+                        </label>
+                        <label class="menu-choice">
+                            <span>Layout</span>
+                            <select id="layout" class="menu-choice-select"></select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Short messages, such as a refused microphone, shown briefly -->
+        <p id="notice" class="notice" role="status" hidden></p>
+
+        <!-- Opened by "Choose your own file" in the song list -->
+        <input id="file" type="file" accept="audio/*" hidden />
+
+    </body>
+</html>
