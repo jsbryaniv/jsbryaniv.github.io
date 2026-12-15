@@ -1,7 +1,7 @@
 ---
 date: 2026-12-14
 layout: post
-title: "Building a Software Factory — Part I: Designing for Auditability"
+title: "Building a Software Factory — Part I: From Babysitting to Supervising"
 subtitle: "December Project of the Month"
 description: "Before I put more coding agents to work, I need to make their pull requests easier to review. Here's where my style guide and project knowledge base come in."
 category: project
@@ -33,7 +33,7 @@ At this point, most of us are comfortable coding with agents. The problem is tha
 
 As we scale up code generation, human attention increasingly becomes the bottleneck. So before we put more coding agents to work, we need to make sure the code they produce is consistently high-quality and easy to audit. We can accomplish this with two relatively simple components that are both time-consuming to set up correctly, but essential: a style guide and a knowledge base.
 
-## The Style Guide
+### The Style Guide
 
 Over the past few months, I've been publishing a series of articles outlining various principles of software engineering. TBH nobody has been reading them (I get literally 0 likes on LinkedIn), but that's ok because I wasn't writing them for humans; I was writing them for my coding agents!
 
@@ -43,13 +43,13 @@ I can now tell agents to do tasks and the code produced by these agents is extre
 
 I call my style guide the Soup Coder style guide, which originates from a joke, that I might explain in a future post. You can check it out here: [Soup Coder Style Guide](https://github.com/jsbryaniv/soupcoder)
 
-## The Knowledge Base
+### The Knowledge Base
 
 In a similar spirit, now for each of my projects, I set up a detailed knowledge base up front that the agents use for additional context regarding the projects or their specific role. I no longer have to explain the project each time I open a session. And the agent can always go into the documentation to figure out what it may need. I can also explicitly define the scope of each agent's responsibilities, what information it has access to, and what skills are available to it. This makes the behavior of my agents much more predictable and repeatable.
 
 BTW, for those people who are unfamiliar with the term "knowledge base", it's much simpler than it sounds. A knowledge base for me is basically a set of Markdown files that link to each other in an organized way. I don't know why we have to use a buzzword to describe something as simple as context documentation. But it sounds cool, so I'll use the term knowledge base too.
 
-## From Consistency to Automation
+## Moving Forward
 
 As simple as these two components may seem, they form the foundation of a software factory. Before we can meaningfully automate software production, we need confidence that our agents can consistently produce code that meets our expectations and that we can efficiently audit their work.
 
